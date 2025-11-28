@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Submission</title>
+</head>
+<body>
+    <h1>Debug File Submission</h1>
+    
+    <h2>Step 1: Check Authentication</h2>
+    <button onclick="checkAuth()">Check Current User</button>
+    <pre id="auth-result"></pre>
+    
+    <h2>Step 2: Test Login</h2>
+    <input type="email" id="email" value="admin@example.com" placeholder="Email">
+    <input type="password" id="password" value="admin123" placeholder="Password">
+    <button onclick="testLogin()">Login</button>
+    <pre id="login-result"></pre>
+    
+    <h2>Step 3: Check Tasks</h2>
+    <button onclick="checkTasks()">Get Tasks</button>
+    <pre id="tasks-result"></pre>
+    
+    <h2>Step 4: Test Submission</h2>
+    <input type="text" id="taskId" placeholder="Task ID">
+    <input type="text" id="submissionText" placeholder="Submission text">
+    <button onclick="testSubmission()">Test Submit</button>
+    <pre id="submission-result"></pre>
+
+    <script>
+        const API_BASE = 'http://localhost:9191/api';
+        
+        async function checkAuth() {
+            const user = localStorage.getItem('current_user');
+            const token = localStorage.getItem('auth_token');
+            document.getElementById('auth-result').textContent = 
+                `User: ${user}\nToken: ${token}`;
+        }
+        
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const result = await response.json();
+                
+                if (result.user) {
+                    localStorage.setItem('auth_token', result.token);
+                    localStorage.setItem('current_user', JSON.stringify(result.user));
+                }
+                
+                document.getElementById('login-result').textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                document.getElementById('login-result').textContent = `Error: ${error.message}`;
+            }
+        }
+        
+        async function checkTasks() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/tasks`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const tasks = await response.json();
+                document.getElementById('tasks-result').textContent = JSON.stringify(tasks, null, 2);
+            } catch (error) {
+                document.getElementById('tasks-result').textContent = `Error: ${error.message}`;
+            }
+        }
+        
+        async function testSubmission() {
+            try {
+                const user = JSON.parse(localStorage.getItem('current_user') || '{}');
+                const taskId = document.getElementById('taskId').value;
+                const submissionText = document.getElementById('submissionText').value;
+                
+                // Simulate TaskService submission
+                const submission = {
+                    taskId: taskId,
+                    userId: user.id,
+                    text: submissionText,
+                    files: [],
+                    timestamp: new Date().toISOString()
+                };
+                
+                document.getElementById('submission-result').textContent = 
+                    `Ready to submit:\n${JSON.stringify(submission, null, 2)}`;
+            } catch (error) {
+                document.getElementById('submission-result').textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

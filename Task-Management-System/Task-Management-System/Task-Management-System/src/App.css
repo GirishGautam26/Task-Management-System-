@@ -1,0 +1,135 @@
+/* Normalize page background so there are no edge lines */
+html, body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  overflow: hidden;
+}
+
+/* Full width layout */
+.main-content { 
+  flex: 1;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Full-width page container - minimal padding */
+.page-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem 0.5rem;
+}
+
+/* Ensure all child elements can expand to full width */
+.main-content > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Full-width for authenticated pages with sidebar - take full space */
+.main-content.with-sidebar {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  background: var(--background);
+  overflow: hidden;
+  width: 100% !important;
+  min-width: 100% !important;
+  flex: 1 !important;
+  height: 100vh;
+}
+
+/* Full-width for centered pages (auth pages) */
+.main-content.centered {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--background);
+}
+
+/* Constrain auth cards but keep full width layout */
+.main-content.centered > * {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Ensure tables take full width */
+table {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Ensure cards can expand */
+.card {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Remove any max-width constraints */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure no width constraints on any elements */
+.main-content > *,
+.main-content.with-sidebar > *,
+.main-content.centered > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  box-sizing: border-box;
+  overflow-x: visible;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.read-the-docs {
+  color: #888;
+}
